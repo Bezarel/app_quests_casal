@@ -62,11 +62,11 @@ var RANKING_DEMO = {
 var PRECO_INGRESSO = 1000;  // R$ 10,00 em centavos
 var PRECO_PREMIUM = 1500;   // R$ 15,00 em centavos
 
-/* Bijuterias reais de demonstração (troque pelos seus links de afiliado) */
+/* Bijuterias reais — produtos verificados em 10/12/2026 (ainda sem código de afiliado) */
 var AFILIADOS_EXEMPLO = [
-  { nome: 'Colar Coração Dourado', loja: 'Shopee', preco: 2990, link: 'https://shopee.com.br/', exemplo: true },
-  { nome: 'Brinco Pérola Clássico', loja: 'Amazon', preco: 3490, link: 'https://www.amazon.com.br/', exemplo: true },
-  { nome: 'Pulseira Romântica', loja: 'Mercado Livre', preco: 2490, link: 'https://www.mercadolivre.com.br/', exemplo: true }
+  { nome: 'Colar Corrente com Corações Dourado', loja: 'C&A', preco: 3599, link: 'https://www.cea.com.br/colar-corrente-com-coracoes-dourado-1075911-ouro/p?idsku=6293148', afiliado: false, meu: false },
+  { nome: 'Brinco Clássico Pérola Revestido em Ouro', loja: 'Magazine Luiza', preco: 6859, link: 'https://www.magazineluiza.com.br/brinco-classico-perola-revestido-em-ouro-vl-accessoires/p/de00898b66/md/bric/', afiliado: false, meu: false },
+  { nome: 'Pulseira Feminina Batimento Coração', loja: 'Magazine Luiza', preco: 2190, link: 'https://www.magazineluiza.com.br/pulseira-feminina-batimento-coracao-amor-exclusivo-wb/p/ea8d049747/md/pueb/', afiliado: false, meu: false }
 ];
 
 /* ---------------- Estado ---------------- */
@@ -302,18 +302,16 @@ function renderAfiliados() {
   todos.forEach(function (p, idx) {
     var div = document.createElement('div');
     div.className = 'card item-loja';
-    var botao = p.exemplo
-      ? '<a class="btn btn-rosa" href="' + p.link + '" target="_blank" rel="noopener">Ver exemplo</a>'
-      : '<a class="btn btn-rosa" href="' + p.link + '" target="_blank" rel="noopener">Comprar 💍</a>';
     div.innerHTML =
       '<div class="item-emoji">💍</div>' +
       '<div class="item-nome"></div>' +
       '<div class="item-desc"></div>' +
       '<div class="item-preco">' + fmt(p.preco) + '</div>' +
-      (p.exemplo ? '<span class="selo">EXEMPLO</span><br><br>' : '') + botao;
+      (p.afiliado ? '' : '<span class="selo">LINK REAL</span><br><br>') +
+      '<a class="btn btn-rosa" href="' + p.link + '" target="_blank" rel="noopener">Comprar 💍</a>';
     div.querySelector('.item-nome').textContent = p.nome;
-    div.querySelector('.item-desc').textContent = p.loja + (p.exemplo ? ' — link de demonstração' : ' — seu link de afiliado');
-    if (!p.exemplo) {
+    div.querySelector('.item-desc').textContent = p.loja + (p.afiliado ? ' — seu link de afiliado' : ' — link real, ainda sem comissão');
+    if (p.meu) {
       var remover = document.createElement('button');
       remover.className = 'btn btn-cinza btn-mini';
       remover.textContent = 'Remover';
@@ -618,7 +616,7 @@ $('form-afiliado').addEventListener('submit', function (e) {
   var preco = Math.round(parseFloat($('af-preco').value.replace(',', '.')) * 100);
   var link = $('af-link').value.trim();
   if (!nome || !loja || isNaN(preco) || preco < 0 || !link) return;
-  estado.afiliados.push({ nome: nome, loja: loja, preco: preco, link: link, exemplo: false });
+  estado.afiliados.push({ nome: nome, loja: loja, preco: preco, link: link, afiliado: true, meu: true });
   salvar();
   $('af-nome').value = '';
   $('af-loja').value = '';
