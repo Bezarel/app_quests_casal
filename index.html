@@ -95,6 +95,10 @@
         </g>
       </svg>
 
+      <!-- Foto real da NPC (quando enviada, substitui o boneco) -->
+      <img id="foto-npc-img" class="foto-npc" alt="Foto da NPC" style="display:none">
+      <button id="voltar-boneco" class="btn btn-cinza btn-mini" style="display:none">Voltar ao boneco</button>
+
       <div class="npc-nome">
         <label for="nome-npc">NPC:</label>
         <input id="nome-npc" type="text" value="Luna" maxlength="20" aria-label="Nome da NPC">
@@ -118,6 +122,29 @@
         <span>🏆 Pontos: <strong id="pontos">0</strong></span>
         <span>💖 Média: <strong id="media">—</strong></span>
       </div>
+    </div>
+
+    <!-- Fotos e privacidade -->
+    <h2>📸 Fotos e privacidade</h2>
+    <div class="card fotos-card">
+      <p class="dica">Vocês dois podem colocar a foto de verdade no lugar do boneco. Escolham quem vê cada foto: só o amor de vocês, ou todo mundo no ranking.</p>
+      <label>Foto dela (NPC):
+        <input id="input-foto-npc" type="file" accept="image/*">
+      </label>
+      <div class="privacidade">
+        <span>Quem vê a foto dela?</span>
+        <label><input type="radio" name="priv-npc" value="parceiro"> Só meu amor 💕</label>
+        <label><input type="radio" name="priv-npc" value="global"> Todo mundo 🌍</label>
+      </div>
+      <label>Minha foto:
+        <input id="input-foto-eu" type="file" accept="image/*">
+      </label>
+      <div class="privacidade">
+        <span>Quem vê a minha foto?</span>
+        <label><input type="radio" name="priv-eu" value="parceiro"> Só meu amor 💕</label>
+        <label><input type="radio" name="priv-eu" value="global"> Todo mundo 🌍</label>
+      </div>
+      <p class="dica" id="priv-resumo"></p>
     </div>
 
     <!-- Quests -->
@@ -144,6 +171,21 @@
 
     <h3>💎 Bijuterias</h3>
     <div id="lista-bijus" class="grade"></div>
+
+    <h3>💍 Bijuterias de verdade</h3>
+    <p class="dica">Peças reais com links de afiliado — você ganha comissão em cada venda. Os exemplos abaixo são de demonstração: adicione os seus links no formulário.</p>
+    <div id="lista-afiliados" class="grade"></div>
+
+    <h3>➕ Adicionar meu link de afiliado</h3>
+    <form id="form-afiliado" class="card">
+      <input id="af-nome" type="text" placeholder="Ex.: Colar de coração dourado" maxlength="60" required>
+      <input id="af-loja" type="text" placeholder="Loja (Shopee, Amazon, Mercado Livre...)" maxlength="40" required>
+      <label class="campo-linha">Preço (R$):
+        <input id="af-preco" type="number" min="0" step="0.01" placeholder="29,90" required>
+      </label>
+      <input id="af-link" type="url" placeholder="Link de afiliado (https://...)" required>
+      <button type="submit" class="btn btn-rosa">Adicionar produto</button>
+    </form>
   </section>
 
   <!-- ============ RANKING ============ -->

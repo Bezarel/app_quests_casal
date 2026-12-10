@@ -62,6 +62,13 @@ var RANKING_DEMO = {
 var PRECO_INGRESSO = 1000;  // R$ 10,00 em centavos
 var PRECO_PREMIUM = 1500;   // R$ 15,00 em centavos
 
+/* Bijuterias reais de demonstração (troque pelos seus links de afiliado) */
+var AFILIADOS_EXEMPLO = [
+  { nome: 'Colar Coração Dourado', loja: 'Shopee', preco: 2990, link: 'https://shopee.com.br/', exemplo: true },
+  { nome: 'Brinco Pérola Clássico', loja: 'Amazon', preco: 3490, link: 'https://www.amazon.com.br/', exemplo: true },
+  { nome: 'Pulseira Romântica', loja: 'Mercado Livre', preco: 2490, link: 'https://www.mercadolivre.com.br/', exemplo: true }
+];
+
 /* ---------------- Estado ---------------- */
 
 function estadoInicial() {
@@ -76,7 +83,12 @@ function estadoInicial() {
     skin: 'primavera',
     equipados: { orelha: null, cabeca: null, pescoco: null, rosto: null },
     plano: 'gratis',
-    regiaoRanking: 'cidade'
+    regiaoRanking: 'cidade',
+    fotoNPC: null,           // foto real dela (dataURL, reduzida)
+    fotoEu: null,            // minha foto real (dataURL, reduzida)
+    privNPC: 'parceiro',     // 'parceiro' = só meu amor vê | 'global' = todo mundo vê
+    privEu: 'parceiro',
+    afiliados: []            // links de afiliado adicionados por mim
   };
 }
 
@@ -157,6 +169,34 @@ function renderPalco() {
     if (!g) return;
     var equipado = estado.equipados[item.slot] === item.id;
     g.style.display = equipado ? '' : 'none';
+  });
+  // foto real da NPC substitui o boneco no palco (só quem usa o app vê o palco)
+  var boneco = document.querySelector('.boneco');
+  var fotoImg = $('foto-npc-img');
+  var btnVoltar = $('voltar-boneco');
+  if (estado.fotoNPC) {
+    fotoImg.src = estado.fotoNPC;
+    fotoImg.style.display = 'block';
+    if (boneco) boneco.style.display = 'none';
+    btnVoltar.style.display = 'inline-block';
+  } else {
+    fotoImg.style.display = 'none';
+    if (boneco) boneco.style.display = 'block';
+    btnVoltar.style.display = 'none';
+  }
+  // resumo da privacidade
+  var resumo = $('priv-resumo');
+  if (resumo) {
+    var quemNPC = estado.privNPC === 'global' ? 'todo mundo no ranking 🌍' : 'só você 💕';
+    var quemEu = estado.privEu === 'global' ? 'todo mundo no ranking 🌍' : 'só seu amor 💕';
+    resumo.textContent = 'A foto dela é vista por ' + quemNPC + '. A sua foto é vista por ' + quemEu + '.';
+  }
+  // marca os radios de privacidade conforme o estado
+  document.querySelectorAll('input[name="priv-npc"]').forEach(function (r) {
+    r.checked = r.value === estado.privNPC;
+  });
+  document.querySelectorAll('input[name="priv-eu"]').forEach(function (r) {
+    r.checked = r.value === estado.privEu;
   });
   // anúncio só no plano Grátis ou Ingresso
   $('anuncio').classList.toggle('oculto', estado.plano === 'premium');
@@ -241,7 +281,51 @@ function renderRanking() {
       '<span class="quem"><strong></strong><small>' + (l.voce ? 'você — pontuação real' : 'casal de demonstração') + '</small></span>' +
       '<span class="pts">' + l.pontos + ' pts</span>';
     li.querySelector('strong').textContent = l.nome;
+    // minha foto real só aparece no ranking se eu escolhi "todo mundo"
+    if (l.voce && estado.privEu === 'global' && estado.fotoEu) {
+      var img = document.createElement('img');
+      img.className = 'avatar-ranking';
+      img.src = estado.fotoEu;
+      img.alt = 'Minha foto';
+      li.insertBefore(img, li.querySelector('.quem'));
+    }
     ol.appendChild(li);
+  });
+}
+
+/* Bijuterias reais com links de afiliado */
+function renderAfiliados() {
+  var lista = $('lista-afiliados');
+  if (!lista) return;
+  lista.innerHTML = '';
+  var todos = AFILIADOS_EXEMPLO.concat(estado.afiliados);
+  todos.forEach(function (p, idx) {
+    var div = document.createElement('div');
+    div.className = 'card item-loja';
+    var botao = p.exemplo
+      ? '<a class="btn btn-rosa" href="' + p.link + '" target="_blank" rel="noopener">Ver exemplo</a>'
+      : '<a class="btn btn-rosa" href="' + p.link + '" target="_blank" rel="noopener">Comprar 💍</a>';
+    div.innerHTML =
+      '<div class="item-emoji">💍</div>' +
+      '<div class="item-nome"></div>' +
+      '<div class="item-desc"></div>' +
+      '<div class="item-preco">' + fmt(p.preco) + '</div>' +
+      (p.exemplo ? '<span class="selo">EXEMPLO</span><br><br>' : '') + botao;
+    div.querySelector('.item-nome').textContent = p.nome;
+    div.querySelector('.item-desc').textContent = p.loja + (p.exemplo ? ' — link de demonstração' : ' — seu link de afiliado');
+    if (!p.exemplo) {
+      var remover = document.createElement('button');
+      remover.className = 'btn btn-cinza btn-mini';
+      remover.textContent = 'Remover';
+      remover.style.marginTop = '8px';
+      remover.addEventListener('click', function () {
+        estado.afiliados.splice(idx - AFILIADOS_EXEMPLO.length, 1);
+        salvar();
+        renderAfiliados();
+      });
+      div.appendChild(remover);
+    }
+    lista.appendChild(div);
   });
 }
 
@@ -318,6 +402,7 @@ function renderTudo() {
   renderRanking();
   renderPlanos();
   renderHistorico();
+  renderAfiliados();
 }
 
 /* ---------------- Ações ---------------- */
@@ -467,6 +552,80 @@ $('limpar-historico').addEventListener('click', function () {
     salvar();
     renderHistorico();
   }
+});
+
+/* ---------------- Fotos e privacidade ---------------- */
+
+/* Lê a foto, reduz para no máximo 320px e salva (cabe no armazenamento do navegador) */
+function lerFoto(arquivo, chave, quem) {
+  if (!arquivo || !arquivo.type || arquivo.type.indexOf('image/') !== 0) return;
+  var leitor = new FileReader();
+  leitor.onload = function (e) {
+    var img = new Image();
+    img.onload = function () {
+      var max = 320;
+      var escala = Math.min(1, max / Math.max(img.width, img.height));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * escala);
+      canvas.height = Math.round(img.height * escala);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      estado[chave] = canvas.toDataURL('image/jpeg', 0.8);
+      salvar();
+      falar('Foto de ' + quem + ' colocada! 📸');
+      renderTudo();
+    };
+    img.src = e.target.result;
+  };
+  leitor.readAsDataURL(arquivo);
+}
+
+$('input-foto-npc').addEventListener('change', function () {
+  lerFoto(this.files[0], 'fotoNPC', nomeNPC());
+  this.value = '';
+});
+$('input-foto-eu').addEventListener('change', function () {
+  lerFoto(this.files[0], 'fotoEu', 'você');
+  this.value = '';
+});
+document.querySelectorAll('input[name="priv-npc"]').forEach(function (r) {
+  r.addEventListener('change', function () {
+    estado.privNPC = r.value;
+    salvar();
+    renderPalco();
+  });
+});
+document.querySelectorAll('input[name="priv-eu"]').forEach(function (r) {
+  r.addEventListener('change', function () {
+    estado.privEu = r.value;
+    salvar();
+    renderPalco();
+    renderRanking();
+  });
+});
+$('voltar-boneco').addEventListener('click', function () {
+  estado.fotoNPC = null;
+  salvar();
+  falar('De volta ao boneco! 🎭');
+  renderTudo();
+});
+
+/* ---------------- Bijuterias reais (afiliados) ---------------- */
+
+$('form-afiliado').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var nome = $('af-nome').value.trim();
+  var loja = $('af-loja').value.trim();
+  var preco = Math.round(parseFloat($('af-preco').value.replace(',', '.')) * 100);
+  var link = $('af-link').value.trim();
+  if (!nome || !loja || isNaN(preco) || preco < 0 || !link) return;
+  estado.afiliados.push({ nome: nome, loja: loja, preco: preco, link: link, exemplo: false });
+  salvar();
+  $('af-nome').value = '';
+  $('af-loja').value = '';
+  $('af-preco').value = '';
+  $('af-link').value = '';
+  falar('Produto adicionado à loja de bijuterias reais! 💍');
+  renderAfiliados();
 });
 
 /* ---------------- Início ---------------- */

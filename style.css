@@ -68,6 +68,21 @@ main { padding: 0 14px; }
   box-shadow: 0 1px 4px rgba(0,0,0,.12); min-height: 44px;
 }
 .boneco { width: 190px; max-width: 60vw; height: auto; display: block; margin: 4px auto 0; }
+.foto-npc {
+  width: 190px; height: 190px; object-fit: cover; border-radius: 50%;
+  display: block; margin: 4px auto 0; border: 4px solid var(--rosa);
+}
+.btn-mini { padding: 6px 10px; font-size: .8rem; margin-top: 8px; }
+
+/* ---------- Fotos e privacidade ---------- */
+.fotos-card label { display: block; font-size: .9rem; margin: 8px 0; }
+.fotos-card input[type="file"] { width: 100%; font-size: .85rem; margin-top: 4px; }
+.privacidade { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 10px; font-size: .9rem; }
+.privacidade span { font-weight: bold; }
+.privacidade label { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+.avatar-ranking { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rosa); }
+#af-nome, #af-loja, #af-link { border: 1px solid var(--borda); border-radius: 8px; padding: 8px; width: 100%; margin-bottom: 8px; }
+.item-loja a.btn { display: block; text-decoration: none; text-align: center; }
 .npc-nome { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 6px; }
 .npc-nome input {
   border: 1px solid var(--borda); border-radius: 8px; padding: 5px 8px;
