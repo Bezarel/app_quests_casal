@@ -1,0 +1,191 @@
+/* Quests do Casal — estilo mobile-first, sem dependências externas */
+:root {
+  --rosa: #ff5b8f;
+  --rosa-claro: #ffe3ef;
+  --roxo: #7b2fbe;
+  --fundo: #fff7f9;
+  --card: #ffffff;
+  --texto: #333;
+  --cinza: #888;
+  --borda: #f0d6de;
+  --verde: #2e9e5b;
+  --amarelo: #ffb703;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  max-width: 520px;
+  margin: 0 auto;
+  padding-bottom: 84px; /* espaço para o nav inferior */
+}
+h1 { font-size: 1.35rem; }
+h2 { font-size: 1.15rem; margin: 18px 0 8px; }
+h3 { font-size: 1rem; margin: 14px 0 8px; }
+button { font-family: inherit; cursor: pointer; }
+input { font-family: inherit; }
+
+/* ---------- Topo ---------- */
+.topo {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; padding: 14px 16px;
+  background: linear-gradient(135deg, var(--rosa), var(--roxo));
+  color: #fff;
+}
+.topo-sub { font-size: .8rem; opacity: .9; margin-top: 2px; }
+.topo-carteira {
+  background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.4);
+  border-radius: 20px; padding: 6px 12px; font-weight: bold; white-space: nowrap;
+}
+
+main { padding: 0 14px; }
+.aba { display: none; }
+.aba.ativa { display: block; }
+.card {
+  background: var(--card); border: 1px solid var(--borda);
+  border-radius: 14px; padding: 14px; margin: 10px 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+.dica { font-size: .85rem; color: var(--cinza); margin: 4px 0 10px; }
+
+/* ---------- Palco ---------- */
+.stage {
+  --outfit: #ff7eb6;
+  border-radius: 16px; margin-top: 14px; padding: 12px 12px 16px;
+  text-align: center; position: relative; overflow: hidden;
+  background: linear-gradient(#ffe3ef, #d9f2c7);
+  transition: background .4s;
+}
+.stage[data-season="primavera"] { --outfit: #ff7eb6; background: linear-gradient(#ffe3ef, #d9f2c7); }
+.stage[data-season="verao"]     { --outfit: #ff9f1c; background: linear-gradient(#fff3b0, #ffd166); }
+.stage[data-season="outono"]    { --outfit: #c96f2e; background: linear-gradient(#ffe0b2, #e07a3f); }
+.stage[data-season="inverno"]   { --outfit: #5b8def; background: linear-gradient(#dbeafe, #ffffff); }
+.cenario { font-size: 1.4rem; letter-spacing: 6px; }
+.fala {
+  background: #fff; border-radius: 14px; padding: 10px 12px;
+  margin: 8px auto; max-width: 92%; font-size: .95rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,.12); min-height: 44px;
+}
+.boneco { width: 190px; max-width: 60vw; height: auto; display: block; margin: 4px auto 0; }
+.npc-nome { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 6px; }
+.npc-nome input {
+  border: 1px solid var(--borda); border-radius: 8px; padding: 5px 8px;
+  width: 110px; font-weight: bold; text-align: center; background: #fff;
+}
+.npc-tag { font-size: .75rem; color: var(--cinza); }
+
+.anuncio {
+  background: #fffbe6; border: 1px dashed #d9b23c; border-radius: 10px;
+  padding: 8px 10px; margin: 10px 0; font-size: .82rem; text-align: center;
+}
+.anuncio.oculto { display: none; }
+
+/* ---------- Status ---------- */
+.status-linha { display: flex; justify-content: space-between; font-size: .95rem; margin: 4px 0; }
+.barra-nivel {
+  height: 12px; background: #f0e0e6; border-radius: 8px; overflow: hidden; margin: 6px 0;
+}
+.barra-nivel > div {
+  height: 100%; background: linear-gradient(90deg, var(--rosa), var(--roxo));
+  border-radius: 8px; transition: width .5s;
+}
+
+/* ---------- Quests ---------- */
+.quest {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+}
+.quest-info { flex: 1; }
+.quest-nome { font-weight: bold; }
+.quest-pontos { font-size: .82rem; color: var(--cinza); }
+.quest.avaliando { opacity: .6; }
+.estrelas { color: var(--amarelo); letter-spacing: 2px; font-size: 1.05rem; }
+.campo-linha { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: .9rem; }
+#nova-quest-nome, #nova-quest-pontos {
+  border: 1px solid var(--borda); border-radius: 8px; padding: 8px; width: 100%;
+}
+#nova-quest-pontos { width: 90px; }
+#form-quest input { margin-bottom: 2px; }
+
+/* ---------- Botões ---------- */
+.btn {
+  border: none; border-radius: 10px; padding: 9px 14px;
+  background: #eee; font-weight: bold; font-size: .9rem; white-space: nowrap;
+}
+.btn-rosa { background: var(--rosa); color: #fff; }
+.btn-rosa:disabled { background: #e5b7c4; cursor: not-allowed; }
+.btn-verde { background: var(--verde); color: #fff; }
+.btn-cinza { background: #eee; color: #555; margin-top: 10px; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+/* ---------- Loja ---------- */
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.item-loja { text-align: center; }
+.item-loja .item-emoji { font-size: 1.8rem; }
+.item-loja .item-nome { font-weight: bold; font-size: .92rem; margin: 4px 0 2px; }
+.item-loja .item-desc { font-size: .8rem; color: var(--cinza); min-height: 30px; }
+.item-loja .item-preco { font-weight: bold; color: var(--roxo); margin: 4px 0 8px; }
+.item-loja .btn { width: 100%; }
+.item-loja.equipado { border-color: var(--rosa); outline: 2px solid var(--rosa-claro); }
+.selo { display: inline-block; font-size: .72rem; background: var(--rosa-claro); color: var(--rosa); border-radius: 8px; padding: 2px 7px; font-weight: bold; }
+
+/* ---------- Ranking ---------- */
+.abas-ranking { display: flex; gap: 8px; margin: 10px 0; }
+.aba-ranking {
+  flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--borda);
+  background: #fff; font-weight: bold;
+}
+.aba-ranking.ativa { background: var(--rosa); color: #fff; border-color: var(--rosa); }
+.regiao-nome { text-align: center; color: var(--cinza); font-size: .9rem; margin-bottom: 6px; }
+.ranking { list-style: none; }
+.ranking li {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff; border: 1px solid var(--borda); border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 8px;
+}
+.ranking li.voce { border-color: var(--rosa); outline: 2px solid var(--rosa-claro); background: #fff5f8; }
+.ranking .pos { font-weight: bold; width: 26px; text-align: center; }
+.ranking .quem { flex: 1; }
+.ranking .quem small { color: var(--cinza); display: block; font-size: .75rem; }
+.ranking .pts { font-weight: bold; color: var(--roxo); }
+
+/* ---------- Planos ---------- */
+.planos { display: grid; gap: 10px; }
+.plano { text-align: center; }
+.plano.destaque { border-color: var(--rosa); outline: 2px solid var(--rosa-claro); }
+.plano .preco { font-size: 1.3rem; font-weight: bold; color: var(--roxo); margin: 6px 0; }
+.plano p { font-size: .9rem; line-height: 1.5; }
+.plano .btn { margin-top: 10px; width: 100%; }
+.simulador label { display: block; font-size: .9rem; margin: 8px 0; }
+.simulador input {
+  width: 100%; border: 1px solid var(--borda); border-radius: 8px;
+  padding: 8px; margin-top: 4px;
+}
+.sim-resultado { margin-top: 12px; line-height: 1.8; font-size: .95rem; }
+.sim-total { font-size: 1.05rem; }
+.sim-recorrente { color: var(--verde); }
+
+/* ---------- Histórico ---------- */
+.hist-item { display: flex; flex-direction: column; gap: 2px; }
+.hist-item .hist-topo { display: flex; justify-content: space-between; gap: 8px; }
+.hist-item .hist-fala { font-style: italic; color: #666; font-size: .88rem; }
+.hist-item .hist-data { font-size: .75rem; color: var(--cinza); }
+
+/* ---------- Nav inferior ---------- */
+.nav-inferior {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 520px; display: flex;
+  background: #fff; border-top: 1px solid var(--borda);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-inferior button {
+  flex: 1; background: none; border: none; padding: 10px 0 8px;
+  font-size: 1.25rem; color: var(--cinza); display: flex;
+  flex-direction: column; align-items: center; gap: 2px;
+}
+.nav-inferior button span { font-size: .68rem; }
+.nav-inferior button.ativo { color: var(--rosa); font-weight: bold; }
+
+@media (min-width: 480px) {
+  .planos { grid-template-columns: 1fr 1fr 1fr; }
+}

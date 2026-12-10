@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Quests do Casal — Luna</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-titulo">
+    <h1>💖 Quests do Casal</h1>
+    <p class="topo-sub">Sua namorada é a NPC. Complete quests, ganhe pontos!</p>
+  </div>
+  <div class="topo-carteira" title="Moedas na carteira">
+    🪙 <span id="carteira">R$ 0,00</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ PALCO ============ -->
+  <section id="tab-palco" class="aba ativa">
+    <div class="stage" id="stage" data-season="primavera">
+      <div class="cenario" id="cenario">🌸 🌷 🌸</div>
+      <div class="fala" id="fala">Oi, amor! Escolhe uma quest aí embaixo e me surpreende! 💕</div>
+
+      <!-- Boneco da NPC em SVG -->
+      <svg class="boneco" viewBox="0 0 200 250" aria-label="Boneco da NPC Luna">
+        <!-- cabelo de trás -->
+        <ellipse cx="100" cy="78" rx="46" ry="50" fill="#4a2c1a"/>
+        <!-- pernas -->
+        <rect x="86" y="236" width="11" height="10" rx="4" fill="#ffd9b3"/>
+        <rect x="103" y="236" width="11" height="10" rx="4" fill="#ffd9b3"/>
+        <!-- vestido -->
+        <path class="vestido" d="M100 120 C80 122 70 140 66 165 L60 232 Q100 242 140 232 L134 165 C130 140 120 122 100 120 Z" style="fill:var(--outfit)"/>
+        <!-- braços -->
+        <path d="M74 140 Q60 170 66 195" stroke="#ffd9b3" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path d="M126 140 Q140 170 134 195" stroke="#ffd9b3" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <!-- cabeça -->
+        <circle cx="100" cy="78" r="38" fill="#ffd9b3"/>
+        <!-- cabelo da frente -->
+        <path d="M62 82 Q58 36 100 36 Q142 36 138 82 Q130 56 100 54 Q70 56 62 82 Z" fill="#4a2c1a"/>
+        <!-- olhos -->
+        <circle cx="86" cy="80" r="4.5" fill="#2b2b2b"/>
+        <circle cx="114" cy="80" r="4.5" fill="#2b2b2b"/>
+        <circle cx="87.5" cy="78.5" r="1.5" fill="#fff"/>
+        <circle cx="115.5" cy="78.5" r="1.5" fill="#fff"/>
+        <!-- blush -->
+        <ellipse cx="78" cy="92" rx="6" ry="3.5" fill="#ffb3a0" opacity="0.7"/>
+        <ellipse cx="122" cy="92" rx="6" ry="3.5" fill="#ffb3a0" opacity="0.7"/>
+        <!-- sorriso -->
+        <path d="M92 96 Q100 102 108 96" stroke="#a34d2d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+        <!-- ===== Bijuterias (ligam/desligam conforme equipado) ===== -->
+        <g id="jw-brinco" style="display:none">
+          <circle cx="63" cy="92" r="4" fill="#ff5b8f"/>
+          <circle cx="137" cy="92" r="4" fill="#ff5b8f"/>
+        </g>
+        <g id="jw-tiara" style="display:none">
+          <path d="M78 52 L84 36 L92 48 L100 32 L108 48 L116 36 L122 52 Z" fill="#ffd700" stroke="#d4a017" stroke-width="1"/>
+          <circle cx="100" cy="44" r="2.5" fill="#ff5b8f"/>
+        </g>
+        <g id="jw-colar" style="display:none">
+          <path d="M84 122 Q100 134 116 122" stroke="#ffffff" stroke-width="2" fill="none"/>
+          <circle cx="88" cy="126" r="2.5" fill="#fff"/><circle cx="94" cy="129" r="2.5" fill="#fff"/>
+          <circle cx="100" cy="130" r="2.5" fill="#ff5b8f"/>
+          <circle cx="106" cy="129" r="2.5" fill="#fff"/><circle cx="112" cy="126" r="2.5" fill="#fff"/>
+        </g>
+        <g id="jw-oculos" style="display:none">
+          <g fill="#ff5b8f" opacity="0.9">
+            <path transform="translate(86,80)" d="M0 4 C-2 1 -6 1 -6 5 C-6 9 0 12 0 12 C0 12 6 9 6 5 C6 1 2 1 0 4 Z"/>
+            <path transform="translate(114,80)" d="M0 4 C-2 1 -6 1 -6 5 C-6 9 0 12 0 12 C0 12 6 9 6 5 C6 1 2 1 0 4 Z"/>
+          </g>
+          <path d="M92 80 L108 80" stroke="#ff5b8f" stroke-width="2"/>
+        </g>
+        <g id="jw-chapeu" style="display:none">
+          <ellipse cx="100" cy="52" rx="52" ry="9" fill="#ffb703"/>
+          <path d="M72 52 Q72 22 100 22 Q128 22 128 52 Z" fill="#ffb703"/>
+          <rect x="72" y="46" width="56" height="6" fill="#fb8500"/>
+        </g>
+        <g id="jw-cachecol" style="display:none">
+          <rect x="76" y="118" width="48" height="12" rx="6" fill="#e63946"/>
+          <rect x="104" y="128" width="12" height="30" rx="5" fill="#e63946"/>
+          <rect x="90" y="128" width="12" height="22" rx="5" fill="#d62828"/>
+        </g>
+        <g id="jw-coroa" style="display:none">
+          <path d="M76 50 L80 26 L92 40 L100 22 L108 40 L120 26 L124 50 Z" fill="#ffd700" stroke="#b8860b" stroke-width="1.5"/>
+          <circle cx="100" cy="38" r="3" fill="#ff5b8f"/>
+        </g>
+      </svg>
+
+      <div class="npc-nome">
+        <label for="nome-npc">NPC:</label>
+        <input id="nome-npc" type="text" value="Luna" maxlength="20" aria-label="Nome da NPC">
+        <span class="npc-tag">💬 sua namorada</span>
+      </div>
+    </div>
+
+    <!-- Anúncio (só aparece no plano Grátis/Ingresso) -->
+    <div class="anuncio" id="anuncio">
+      📢 <strong>Anúncio</strong> — espaço publicitário (demonstração). Vire Premium para remover.
+    </div>
+
+    <!-- Status do jogador -->
+    <div class="status card">
+      <div class="status-linha">
+        <span>⭐ Nível <strong id="nivel">1</strong></span>
+        <span id="nivel-progresso">0/100 pts</span>
+      </div>
+      <div class="barra-nivel"><div id="barra-nivel" style="width:0%"></div></div>
+      <div class="status-linha">
+        <span>🏆 Pontos: <strong id="pontos">0</strong></span>
+        <span>💖 Média: <strong id="media">—</strong></span>
+      </div>
+    </div>
+
+    <!-- Quests -->
+    <h2>🎯 Quests da <span class="nome-npc-ref">Luna</span></h2>
+    <div id="lista-quests"></div>
+
+    <h2>➕ Criar quest</h2>
+    <form id="form-quest" class="card">
+      <input id="nova-quest-nome" type="text" placeholder="Ex.: Fazer massagem nos pés" maxlength="60" required>
+      <label class="campo-linha">Pontos-base:
+        <input id="nova-quest-pontos" type="number" min="5" max="100" step="5" value="20" required>
+      </label>
+      <button type="submit" class="btn btn-rosa">Criar quest</button>
+    </form>
+  </section>
+
+  <!-- ============ LOJA ============ -->
+  <section id="tab-loja" class="aba">
+    <h2>🛍️ Loja</h2>
+    <p class="dica">Compre com as moedas da carteira (🪙 R$ 0,05 por estrela ganha). Equipar muda o boneco no palco!</p>
+
+    <h3>🎨 Skins das 4 estações</h3>
+    <div id="lista-skins" class="grade"></div>
+
+    <h3>💎 Bijuterias</h3>
+    <div id="lista-bijus" class="grade"></div>
+  </section>
+
+  <!-- ============ RANKING ============ -->
+  <section id="tab-ranking" class="aba">
+    <h2>🏆 Ranking</h2>
+    <p class="dica">Sua pontuação é real. Os outros casais são de <strong>demonstração</strong>.</p>
+    <div class="abas-ranking">
+      <button class="aba-ranking ativa" data-regiao="cidade">Cidade</button>
+      <button class="aba-ranking" data-regiao="estado">Estado</button>
+      <button class="aba-ranking" data-regiao="pais">País</button>
+    </div>
+    <p class="regiao-nome" id="regiao-nome">Areia</p>
+    <ol id="lista-ranking" class="ranking"></ol>
+  </section>
+
+  <!-- ============ PLANOS ============ -->
+  <section id="tab-planos" class="aba">
+    <h2>💳 Planos</h2>
+    <p class="dica">Os planos aqui são pagos com as moedas do jogo — sem dinheiro real neste protótipo.</p>
+    <p>Plano atual: <strong id="plano-atual">Grátis</strong></p>
+
+    <div class="planos">
+      <div class="plano card" id="plano-gratis">
+        <h3>Grátis</h3>
+        <p class="preco">R$ 0</p>
+        <p>3 meses grátis<br>com anúncios</p>
+        <button class="btn" data-plano="gratis" disabled>Plano atual</button>
+      </div>
+      <div class="plano card" id="plano-ingresso">
+        <h3>🎟️ Ingresso</h3>
+        <p class="preco">R$ 10,00</p>
+        <p>Acesso ao app pago<br>pagamento único</p>
+        <button class="btn btn-rosa" data-plano="ingresso">Comprar com moedas</button>
+      </div>
+      <div class="plano card destaque" id="plano-premium">
+        <h3>👑 Premium</h3>
+        <p class="preco">R$ 15,00/mês</p>
+        <p>Sem anúncios<br>renovação mensal</p>
+        <button class="btn btn-rosa" data-plano="premium">Assinar com moedas</button>
+      </div>
+    </div>
+
+    <h2>📈 Simulador do efeito manada</h2>
+    <div class="card simulador">
+      <label>Usuários no app
+        <input id="sim-usuarios" type="number" min="0" value="1000">
+      </label>
+      <label>% que viram assinantes Premium
+        <input id="sim-assinantes" type="number" min="0" max="100" value="10">
+      </label>
+      <label>Vendas de bijuteria por mês
+        <input id="sim-vendas" type="number" min="0" value="1000">
+      </label>
+      <label>Comissão média por venda (R$)
+        <input id="sim-comissao" type="number" min="0" step="0.10" value="1.00">
+      </label>
+      <div class="sim-resultado">
+        <p>🎟️ Ingressos (R$ 10 × usuários): <strong id="sim-ingressos">R$ 10.000,00</strong></p>
+        <p>👑 Mensalidades (R$ 15 × assinantes): <strong id="sim-mensalidades">R$ 1.500,00/mês</strong></p>
+        <p>💎 Comissões em bijuteria: <strong id="sim-comissoes">R$ 1.000,00/mês</strong></p>
+        <p class="sim-total">💰 Receita estimada: <strong id="sim-total">R$ 12.500,00</strong></p>
+        <p class="sim-recorrente">Receita recorrente mensal: <strong id="sim-recorrente">R$ 2.500,00/mês</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HISTÓRICO ============ -->
+  <section id="tab-historico" class="aba">
+    <h2>📜 Histórico</h2>
+    <p class="dica">Todas as quests concluídas, com as estrelas e as falas da NPC.</p>
+    <div id="lista-historico"></div>
+    <button id="limpar-historico" class="btn btn-cinza">Limpar histórico</button>
+  </section>
+</main>
+
+<nav class="nav-inferior">
+  <button data-aba="palco" class="ativo">🎮<span>Palco</span></button>
+  <button data-aba="loja">🛍️<span>Loja</span></button>
+  <button data-aba="ranking">🏆<span>Ranking</span></button>
+  <button data-aba="planos">💳<span>Planos</span></button>
+  <button data-aba="historico">📜<span>Histórico</span></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
