@@ -471,5 +471,12 @@ $('limpar-historico').addEventListener('click', function () {
 
 /* ---------------- Início ---------------- */
 
+/* Registra o service worker para instalar como app e funcionar offline */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () { /* sem SW: app segue normal */ });
+  });
+}
+
 carregar();
 renderTudo();
