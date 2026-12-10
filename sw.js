@@ -1,7 +1,7 @@
 /* Quests do Casal — service worker (faz o app funcionar offline) */
 'use strict';
 
-var CACHE = 'quests-do-casal-v2';
+var CACHE = 'quests-do-casal-v3';
 var ARQUIVOS = [
   './',
   './index.html',

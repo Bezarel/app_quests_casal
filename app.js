@@ -119,8 +119,21 @@ function estrelasTexto(n) {
   for (var i = 0; i < 5; i++) s += (i < n) ? '★' : '☆';
   return s;
 }
-function nivelAtual() { return Math.floor(estado.pontos / 100) + 1; }
-function progressoNivel() { return estado.pontos % 100; }
+function pontosParaNivel(nivel) {
+  // pontos acumulados para chegar ao nível: 100, 300, 600, 1000... (cada nível exige 100 a mais que o anterior)
+  return 50 * nivel * (nivel - 1);
+}
+function nivelAtual() {
+  var n = 1;
+  while (estado.pontos >= pontosParaNivel(n + 1)) n++;
+  return n;
+}
+function progressoNivel() {
+  var nivel = nivelAtual();
+  var atual = pontosParaNivel(nivel);
+  var proximo = pontosParaNivel(nivel + 1);
+  return { feito: estado.pontos - atual, falta: proximo - atual };
+}
 function mediaAvaliacoes() {
   if (!estado.avaliacoes.length) return null;
   var soma = estado.avaliacoes.reduce(function (a, b) { return a + b; }, 0);
@@ -149,9 +162,10 @@ function falaPara(estrelas) {
 function renderCarteira() { $('carteira').textContent = fmt(estado.moedas); }
 
 function renderStatus() {
+  var prog = progressoNivel();
   $('nivel').textContent = nivelAtual();
-  $('nivel-progresso').textContent = progressoNivel() + '/100 pts';
-  $('barra-nivel').style.width = progressoNivel() + '%';
+  $('nivel-progresso').textContent = prog.feito + '/' + prog.falta + ' pts';
+  $('barra-nivel').style.width = (prog.falta ? (prog.feito / prog.falta) * 100 : 100) + '%';
   $('pontos').textContent = estado.pontos;
   $('media').textContent = mediaAvaliacoes() ? mediaAvaliacoes() + ' ★' : '—';
 }
